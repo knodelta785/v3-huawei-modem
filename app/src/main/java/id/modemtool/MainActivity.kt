@@ -29,6 +29,7 @@ class MainActivity : Activity() {
         })
 
         webView = WebView(this)
+        webView.setBackgroundColor(0xFF070B16.toInt())
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.addJavascriptInterface(Bridge(webView, this), "Android")

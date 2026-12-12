@@ -13,6 +13,8 @@ ganti mode jaringan, kelola APN, dan pilih WiFi 2.4 GHz / 5 GHz.
 ## Cara pakai
 1. Sambungkan HP ke WiFi modem.
 2. Buka aplikasi, isi alamat (default http://192.168.8.1), username `admin`, password modem.
+   Login berhasil akan tersimpan terenkripsi di HP dan masuk otomatis saat aplikasi dibuka lagi.
+   Untuk mengganti akun, pakai "Hapus login tersimpan" di halaman Login.
 3. Tab Sinyal, Band, APN. Tab Log menampilkan respons modem untuk diagnosis.
 
 ## Catatan

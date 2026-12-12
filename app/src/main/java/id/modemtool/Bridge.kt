@@ -1,6 +1,9 @@
 package id.modemtool
 
 import android.app.Activity
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
@@ -10,10 +13,15 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
+import java.security.KeyStore
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
 import javax.crypto.Mac
+import javax.crypto.SecretKey
 import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 import kotlin.concurrent.thread
@@ -187,5 +195,75 @@ class Bridge(private val webView: WebView, private val activity: Activity) {
         val b = ByteArray(bytes)
         java.security.SecureRandom().nextBytes(b)
         return hex(b)
+    }
+
+    // ---- Login tersimpan (password terenkripsi Android Keystore) ----
+
+    private val prefs get() = activity.getSharedPreferences("login", Context.MODE_PRIVATE)
+
+    @JavascriptInterface
+    fun saveLogin(base: String, user: String, pass: String) {
+        try {
+            val (iv, ct) = encrypt(pass)
+            prefs.edit()
+                .putString("base", base)
+                .putString("user", user)
+                .putString("pass_iv", b64(iv))
+                .putString("pass_ct", b64(ct))
+                .apply()
+        } catch (e: Exception) {
+        }
+    }
+
+    @JavascriptInterface
+    fun loadLogin(): String {
+        return try {
+            val iv = prefs.getString("pass_iv", null)
+            val ct = prefs.getString("pass_ct", null)
+            val pass = if (iv != null && ct != null) {
+                decrypt(Base64.decode(iv, Base64.NO_WRAP), Base64.decode(ct, Base64.NO_WRAP))
+            } else ""
+            JSONObject()
+                .put("base", prefs.getString("base", "") ?: "")
+                .put("user", prefs.getString("user", "") ?: "")
+                .put("pass", pass)
+                .toString()
+        } catch (e: Exception) {
+            ""
+        }
+    }
+
+    @JavascriptInterface
+    fun clearLogin() {
+        prefs.edit().clear().apply()
+    }
+
+    private fun secretKey(): SecretKey {
+        val ks = KeyStore.getInstance("AndroidKeyStore")
+        ks.load(null)
+        (ks.getEntry("ongarand_login", null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
+        val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        gen.init(
+            KeyGenParameterSpec.Builder(
+                "ongarand_login",
+                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+            )
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .build()
+        )
+        return gen.generateKey()
+    }
+
+    private fun encrypt(text: String): Pair<ByteArray, ByteArray> {
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, secretKey())
+        return cipher.iv to cipher.doFinal(text.toByteArray(Charsets.UTF_8))
+    }
+
+    private fun decrypt(iv: ByteArray, ct: ByteArray): String {
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(128, iv))
+        return String(cipher.doFinal(ct), Charsets.UTF_8)
     }
 }

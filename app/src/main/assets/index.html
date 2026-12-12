@@ -5,66 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ONGARAND</title>
 <style>
-  :root{--bg:#0b1020;--card:#151c30;--line:#26314d;--tx:#e8edf5;--mut:#8b98b3;--ac:#2f9bff;--ok:#2ecc71;--warn:#f1c40f;--bad:#e74c3c}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding-bottom:70px}
-  header{padding:14px 16px;font-weight:700;font-size:18px;letter-spacing:.12em;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#0b1020,#0f2a55)}
-  header small{color:var(--mut);font-weight:400;letter-spacing:0;font-size:13px}
-  .tab{display:none;padding:12px}
-  .tab.on{display:block}
-  nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}
-  nav button{flex:1;background:none;border:0;color:var(--mut);padding:13px 2px;font-size:11.5px}
-  nav button.on{color:var(--ac);font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-  h3{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-  label{display:block;margin:8px 0 3px;color:var(--mut);font-size:13px}
-  input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0e1426;color:var(--tx);font-size:15px}
-  button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:11px 14px;font-size:15px;margin:8px 6px 0 0}
-  button.b.g{background:#26314d}
-  button.b.r{background:var(--bad)}
+  :root{--bg:#070b16;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.035);--line:rgba(255,255,255,.10);--tx:#f2f6ff;--mut:#93a4bf;--ac:#22c7f2;--ac2:#2f7bff;--ok:#35e0a1;--warn:#ffc24b;--bad:#ff6b6b;--r:20px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:dark}
+  body{margin:0;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 14px 104px;background:radial-gradient(720px 420px at 85% -80px,rgba(47,123,255,.38),transparent 60%),radial-gradient(560px 360px at -10% 12%,rgba(34,199,242,.20),transparent 55%),linear-gradient(180deg,#0a1122,var(--bg) 42%)}
+  header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:16px 18px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(7,11,22,.92),rgba(7,11,22,.72) 75%,transparent);backdrop-filter:blur(14px)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.14em}
+  .brand .mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 22px rgba(34,199,242,.35)}
+  .brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mut)}
+  #hstat{font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);background:var(--card);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .tab{display:none;max-width:560px;margin:0 auto}
+  .tab.on{display:block;animation:rise .28s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.tab.on{animation:none}*{transition:none!important}}
+  nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:2px;padding:7px;background:rgba(13,20,38,.88);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 1px 7px;font-size:10.5px;font-weight:600;border-radius:17px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;transition:.18s}
+  nav button svg{width:21px;height:21px}
+  nav button.on{color:#fff;background:linear-gradient(135deg,rgba(34,199,242,.95),rgba(47,123,255,.95));box-shadow:0 8px 20px rgba(47,123,255,.35)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+  .hero{text-align:left;padding:22px 18px 18px}
+  .hero .mark{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 12px 28px rgba(34,199,242,.38);margin-bottom:14px}
+  .hero h1{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.02em}
+  .hero p{margin:6px 0 0;color:var(--mut);font-size:14px}
+  h3{margin:0 0 12px;font-size:13px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+  label{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px;font-weight:600}
+  input,select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,18,.55);color:var(--tx);font-size:16px;outline:none;transition:.18s}
+  input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(34,199,242,.22)}
+  .passwrap{position:relative}
+  .passwrap input{padding-right:86px}
+  .passwrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.08);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
+  button.b{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:750;margin:10px 6px 0 0;min-height:48px;box-shadow:0 10px 24px rgba(47,123,255,.30);transition:.18s}
+  button.b:active{transform:scale(.98)}
+  button.b.full{width:100%;margin-right:0}
+  button.b.g{background:rgba(255,255,255,.08);box-shadow:none;color:var(--tx)}
+  button.b.r{background:rgba(255,107,107,.16);color:#ff9a9a;box-shadow:none}
   button.b:disabled{opacity:.45}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .m{background:#0e1426;border-radius:10px;padding:10px}
-  .m span{display:block;color:var(--mut);font-size:12px}
-  .m b{font-size:20px}
-  .q-ok{color:var(--ok)} .q-good{color:#9be15d} .q-fair{color:var(--warn)} .q-bad{color:var(--bad)}
+  .linkbtn{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font-size:13px;font-weight:650;padding:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 10px;border-radius:999px;background:rgba(53,224,161,.13);color:var(--ok);font-size:12px;font-weight:750}
+  .chip i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .m{background:var(--card2);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:13px;min-width:0}
+  .m span{display:block;color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+  .m b{font-size:21px;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .q-ok{color:var(--ok)} .q-good{color:#a8e063} .q-fair{color:var(--warn)} .q-bad{color:var(--bad)}
   .chk{display:flex;flex-wrap:wrap;gap:8px}
-  .chk label{display:flex;align-items:center;gap:6px;margin:0;background:#0e1426;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--tx);font-size:14px}
-  .chk input{width:auto}
-  .prof{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#0e1426}
-  .prof .d{color:var(--ok);font-size:12px}
+  .chk label{display:flex;align-items:center;gap:6px;margin:0;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--tx);font-size:14px;font-weight:700;min-height:44px;transition:.18s}
+  .chk label:has(input:checked){background:linear-gradient(135deg,rgba(34,199,242,.92),rgba(47,123,255,.92));border-color:transparent;color:#fff}
+  .chk input{width:auto;accent-color:#fff}
+  .prof{border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;background:var(--card2)}
+  .prof .d{color:var(--ok);font-size:12px;font-weight:700}
   pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:#9fb0c3;margin:0}
-  .msg{padding:8px 10px;border-radius:8px;margin-top:8px;font-size:14px;display:none}
-  .msg.ok{display:block;background:#12311f;color:var(--ok)} .msg.err{display:block;background:#3a1717;color:#ff8a80}
-  .note{color:var(--mut);font-size:12px;margin-top:6px}
-  .goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .goal{background:#0e1426;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--tx);font-size:14px}
+  .msg{padding:11px 12px;border-radius:13px;margin-top:12px;font-size:14px;display:none}
+  .msg.ok{display:block;background:rgba(53,224,161,.13);color:var(--ok)} .msg.err{display:block;background:rgba(255,107,107,.14);color:#ff9a9a}
+  .note{color:var(--mut);font-size:12.5px;margin-top:10px}
+  .goals{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .goal{background:var(--card2);border:1.5px solid var(--line);border-radius:17px;padding:14px;text-align:left;color:var(--tx);font-size:14px;min-height:72px;transition:.18s}
   .goal b{display:block;font-size:16px;margin-bottom:2px}
   .goal small{color:var(--mut)}
-  .goal.on{border-color:var(--ac);background:#10284d}
-  .bar{height:8px;background:#0e1426;border-radius:6px;overflow:hidden;margin-top:8px}
-  .bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
-  .res{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#0e1426}
+  .goal.on{border-color:var(--ac);background:rgba(34,199,242,.14)}
+  .bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+  .res{border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;background:var(--card2)}
   .res.best{border-color:var(--ok)}
-  .res .t{display:flex;justify-content:space-between;font-weight:600}
-  .res .s{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-size:12px;color:var(--mut);text-align:center}
-  .res .s b{display:block;color:var(--tx);font-size:15px}
+  .res .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+  .res .s{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;font-size:11px;color:var(--mut);text-align:center}
+  .res .s b{display:block;color:var(--tx);font-size:16px}
   .kv{color:var(--mut);font-size:12.5px;margin-top:4px}
 </style>
 </head>
 <body>
-<header><span>ONGARAND</span><small id="hstat">belum login</small></header>
+<header><div class="brand"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-5M10 20V10M15 20V6M20 20V3"/></svg></span><span>ONGARAND<small>Modem Huawei</small></span></div><small id="hstat">belum login</small></header>
 
 <!-- LOGIN -->
 <section class="tab on" id="t-login">
-  <div class="card">
-    <h3>Login modem</h3>
-    <label>Alamat modem</label><input id="base" value="http://192.168.8.1" inputmode="url">
-    <label>Username</label><input id="user" value="admin" autocapitalize="none">
-    <label>Password</label><input id="pass" type="password" autocapitalize="none">
-    <button class="b" id="btnLogin">Login</button>
+  <div class="card hero">
+    <div class="mark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-5M10 20V10M15 20V6M20 20V3"/></svg></div>
+    <h1>Modem Huawei</h1>
+    <p>Sambungkan HP ke WiFi modem.</p>
+    <span class="chip" id="savedChip" style="display:none"><i></i>Login tersimpan</span>
+    <label>Alamat modem</label><input id="base" value="http://192.168.8.1" inputmode="url" autocomplete="url">
+    <label>Username</label><input id="user" value="admin" autocapitalize="none" autocomplete="username">
+    <label>Password</label>
+    <div class="passwrap"><input id="pass" type="password" autocapitalize="none" autocomplete="current-password"><button type="button" id="btnShowPass">Lihat</button></div>
+    <button class="b full" id="btnLogin">Masuk</button>
     <div class="msg" id="loginMsg"></div>
-    <div class="note">HP harus tersambung ke WiFi modem. Password tidak disimpan.</div>
+    <button class="linkbtn" id="btnClearLogin" style="display:none">Hapus login tersimpan</button>
   </div>
 </section>
 
@@ -87,32 +112,32 @@
       <div class="m"><span>EARFCN</span><b id="s-earfcn" style="font-size:16px">-</b></div>
       <div class="m"><span>Bandwidth DL/UL</span><b id="s-bw" style="font-size:16px">-</b></div>
     </div>
-    <div class="note">Stabil = SINR tinggi (di atas 10 dB bagus) dan RSRP lebih baik dari -95 dBm. Diperbarui tiap 3 detik.</div>
+    <div class="note">SINR di atas 10 = bagus. Update tiap 3 detik.</div>
   </div>
 </section>
 
 <!-- AUTO -->
 <section class="tab" id="t-auto">
-  <div class="card"><h3>1. Pilih tujuan</h3>
+  <div class="card"><h3>Tujuan</h3>
     <div class="goals" id="goals">
-      <button class="goal on" data-g="game"><b>Game</b><small>Ping & jitter terendah</small></button>
-      <button class="goal" data-g="stream"><b>Streaming</b><small>Kecepatan unduh stabil</small></button>
-      <button class="goal" data-g="zoom"><b>Zoom / Meeting</b><small>Jitter & loss kecil</small></button>
-      <button class="goal" data-g="overall"><b>Overall</b><small>Seimbang untuk semua</small></button>
+      <button class="goal on" data-g="game"><b>Game</b><small>Ping rendah</small></button>
+      <button class="goal" data-g="stream"><b>Streaming</b><small>Unduh stabil</small></button>
+      <button class="goal" data-g="zoom"><b>Zoom / Meeting</b><small>Jitter kecil</small></button>
+      <button class="goal" data-g="overall"><b>Overall</b><small>Seimbang</small></button>
     </div>
   </div>
-  <div class="card"><h3>2. Band yang dipindai</h3>
+  <div class="card"><h3>Band</h3>
     <div class="chk" id="scanBands"></div>
-    <label style="margin-top:10px"><input type="checkbox" id="scanAuto" checked style="width:auto"> Ikut uji mode "Auto (semua band)"</label>
-    <div class="note">Tiap band dikunci bergantian, diukur sinyal, ping, jitter, dan kecepatan unduh (butuh data aktif di modem). Sekitar 30-60 detik per band, internet sempat putus saat band berganti. Band yang tidak ada di sekitar Anda dilewati otomatis.</div>
-    <button class="b" id="btnScan">Pindai & kunci band terbaik</button>
+    <label style="margin-top:10px"><input type="checkbox" id="scanAuto" checked style="width:auto"> Ikut uji "Auto"</label>
+    <div class="note">30–60 detik per band. Internet bisa putus sesaat.</div>
+    <button class="b" id="btnScan">Pindai & kunci terbaik</button>
     <button class="b r" id="btnScanStop" disabled>Batal</button>
     <div class="bar"><i id="scanBar"></i></div>
     <div class="note" id="scanStat">Siap.</div>
   </div>
   <div class="card" id="resCard" style="display:none"><h3>Hasil pemindaian</h3>
     <div id="results"></div>
-    <div class="note">Skor 0-100. Terapkan terbaik untuk tujuan lain tanpa memindai ulang:</div>
+    <div class="note">Skor 0–100. Terapkan untuk tujuan lain:</div>
     <button class="b g" onclick="applyBest('game')">Game</button>
     <button class="b g" onclick="applyBest('stream')">Streaming</button>
     <button class="b g" onclick="applyBest('zoom')">Zoom</button>
@@ -131,9 +156,9 @@
       <option value="02">3G saja</option>
     </select>
   </div>
-  <div class="card"><h3>Kunci band LTE manual</h3>
+  <div class="card"><h3>Kunci band</h3>
     <div class="chk" id="bands"></div>
-    <div class="note">B1 = 2100, B3 = 1800, B8 = 900, B40 = 2300 MHz. Centang beberapa band untuk membatasi, atau satu band untuk mengunci.</div>
+    <div class="note">B1 2100 · B3 1800 · B8 900 · B40 2300 MHz</div>
     <button class="b" id="btnBandApply">Terapkan</button>
     <button class="b g" id="btnBandAll">Semua band</button>
     <button class="b g" id="btnBandLoad">Muat ulang</button>
@@ -163,7 +188,7 @@
     <label>Password</label><input id="p-pass" autocapitalize="none">
     <label>Autentikasi</label>
     <select id="p-auth"><option value="0">0 (default)</option><option value="1">1</option><option value="2">2</option></select>
-    <div class="note">Arti 1 dan 2 (PAP/CHAP) bisa beda antar firmware. Kalau tidak yakin, biarkan 0.</div>
+    <div class="note">Ragu? Biarkan 0.</div>
     <label>Tipe IP</label>
     <select id="p-ip"><option value="0">IPv4</option><option value="1">IPv4 + IPv6</option><option value="2">IPv6</option></select>
     <label><input type="checkbox" id="p-def" style="width:auto"> Jadikan default</label>
@@ -183,26 +208,26 @@
     <button class="b g" onclick="wifiApply()">Terapkan centang</button>
     <button class="b g" id="btnWifiLoad">Muat ulang</button>
     <div class="msg" id="wifiMsg"></div>
-    <div class="note">Menerapkan pengaturan akan me-restart WiFi, sehingga HP sempat terputus. Kalau HP Anda tersambung di band yang dimatikan, sambungkan ulang ke band yang aktif. 5 GHz hanya ada di modem dual band.</div>
+    <div class="note">WiFi akan restart. Sambungkan ulang HP bila terputus.</div>
   </div>
 </section>
 
 <!-- LOG -->
 <section class="tab" id="t-log">
-  <div class="card"><h3>Log permintaan</h3>
+  <div class="card"><h3>Log</h3>
     <button class="b g" id="btnLogClear">Bersihkan</button>
     <pre id="log"></pre>
   </div>
 </section>
 
 <nav id="nav">
-  <button data-t="login" class="on">Login</button>
-  <button data-t="sig">Sinyal</button>
-  <button data-t="auto">Auto</button>
-  <button data-t="band">Band</button>
-  <button data-t="apn">APN</button>
-  <button data-t="wifi">WiFi</button>
-  <button data-t="log">Log</button>
+  <button data-t="login" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Login</span></button>
+  <button data-t="sig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-5M10 20V10M15 20V6M20 20V3"/></svg><span>Sinyal</span></button>
+  <button data-t="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Auto</span></button>
+  <button data-t="band"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>Band</span></button>
+  <button data-t="apn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg><span>APN</span></button>
+  <button data-t="wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c6-5 14-5 20 0M5.5 13c4-3.2 9-3.2 13 0M9 16.5c2-1.5 4-1.5 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg><span>WiFi</span></button>
+  <button data-t="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Log</span></button>
 </nav>
 
 <script>
@@ -311,17 +336,54 @@ function setStat() {
 }
 function showMsg(id, ok, text) { const e = $(id); e.className = 'msg ' + (ok ? 'ok' : 'err'); e.textContent = text; }
 
-$('btnLogin').onclick = async () => {
+// ---------- login tersimpan (native: terenkripsi di HP) ----------
+const LOGIN_KEY = 'ongarand_login_v1';
+function updateSavedUI(saved) {
+  $('savedChip').style.display = saved ? 'inline-flex' : 'none';
+  $('btnClearLogin').style.display = saved ? 'block' : 'none';
+}
+function saveLogin() {
+  const d = { base: $('base').value.trim(), user: $('user').value.trim(), pass: $('pass').value };
+  try {
+    if (window.Android && Android.saveLogin) Android.saveLogin(d.base, d.user, d.pass);
+    else localStorage.setItem(LOGIN_KEY, JSON.stringify(d));
+  } catch (e) {}
+  updateSavedUI(!!(d.user && d.pass));
+}
+function loadSavedLogin() {
+  try {
+    if (window.Android && Android.loadLogin) { const v = Android.loadLogin(); return v ? JSON.parse(v) : null; }
+    const v = localStorage.getItem(LOGIN_KEY); return v ? JSON.parse(v) : null;
+  } catch (e) { return null; }
+}
+function clearSavedLogin() {
+  try { if (window.Android && Android.clearLogin) Android.clearLogin(); localStorage.removeItem(LOGIN_KEY); } catch (e) {}
+  $('pass').value = ''; updateSavedUI(false);
+  showMsg('loginMsg', true, 'Login tersimpan dihapus.');
+}
+let loginBusy = false;
+async function doLogin(auto) {
+  if (loginBusy) return;
+  loginBusy = true; $('btnLogin').disabled = true;
   S.base = $('base').value.trim().replace(/\/+$/, '');
   if (!/^https?:\/\//.test(S.base)) S.base = 'http://' + S.base;
-  showMsg('loginMsg', true, 'Mencoba login...');
+  showMsg('loginMsg', true, auto ? 'Masuk otomatis...' : 'Mencoba login...');
   try {
     await login($('user').value.trim(), $('pass').value);
-    S.logged = true; setStat();
+    S.logged = true; setStat(); saveLogin();
     showMsg('loginMsg', true, 'Berhasil login.');
     show('sig'); loadBands(); loadProfiles();
-  } catch (e) { S.logged = false; setStat(); showMsg('loginMsg', false, e.message + ' (lihat tab Log)'); }
+  } catch (e) { S.logged = false; setStat(); showMsg('loginMsg', false, e.message); }
+  finally { loginBusy = false; $('btnLogin').disabled = false; }
+}
+$('btnLogin').onclick = () => doLogin(false);
+$('btnClearLogin').onclick = clearSavedLogin;
+$('btnShowPass').onclick = () => {
+  const p = $('pass');
+  p.type = p.type === 'password' ? 'text' : 'password';
+  $('btnShowPass').textContent = p.type === 'password' ? 'Lihat' : 'Sembunyi';
 };
+$('pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(false); });
 
 // ---------- sinyal ----------
 const num = v => { const m = String(v || '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
@@ -686,6 +748,16 @@ function show(t) {
 }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => show(b.dataset.t));
 setStat();
+// Isi ulang login tersimpan, lalu masuk otomatis.
+(function restoreLogin() {
+  const d = loadSavedLogin();
+  if (!d) { updateSavedUI(false); return; }
+  if (d.base) $('base').value = d.base;
+  if (d.user) $('user').value = d.user;
+  if (d.pass) $('pass').value = d.pass;
+  updateSavedUI(!!(d.user && d.pass));
+  if (d.user && d.pass) setTimeout(() => doLogin(true), 600);
+})();
 </script>
 </body>
 </html>
